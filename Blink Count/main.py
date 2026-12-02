@@ -1,4 +1,4 @@
-"""Entry point standalone untuk menjalankan kamera dan deteksi mata (Tahap 1)."""
+"""Entry point standalone untuk menjalankan kamera dan deteksi mata."""
 
 import time
 
