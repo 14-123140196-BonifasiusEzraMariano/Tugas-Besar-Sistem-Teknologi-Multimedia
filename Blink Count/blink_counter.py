@@ -139,23 +139,18 @@ class BlinkCounter:
         self.last_eyelid_dist = 0.0
         self._last_blink_time = 0.0
 
-    def draw_hud(
-        self,
-        frame: np.ndarray,
-        face_detected: bool = True,
-    ) -> np.ndarray:
-        """Menampilkan HUD jumlah kedipan dan jarak kelopak mata pada frame.
+    def draw_hud(self, frame: np.ndarray) -> np.ndarray:
+        """Menampilkan HUD jumlah kedipan pada frame.
 
         Args:
             frame: Citra frame BGR OpenCV.
-            face_detected: Status apakah wajah terdeteksi pada frame ini.
 
         Returns:
             Frame yang sudah dilengkapi tampilan HUD Blink Counter.
         """
         # Kotak background gelap semi-transparan di kiri atas agar teks mudah dibaca
         overlay = frame.copy()
-        cv2.rectangle(overlay, (10, 10), (275, 110), (20, 20, 20), -1)
+        cv2.rectangle(overlay, (10, 10), (195, 55), (20, 20, 20), -1)
         cv2.addWeighted(overlay, 0.65, frame, 0.35, 0, frame)
 
         cv2.putText(
@@ -163,37 +158,9 @@ class BlinkCounter:
             f"Blinks: {self.blink_count}",
             (22, 42),
             cv2.FONT_HERSHEY_SIMPLEX,
-            0.9,
+            0.85,
             (0, 255, 255),
             2,
-        )
-
-        if face_detected:
-            eye_state = "BLINK" if self.is_blinking else "OPEN"
-            state_color = (0, 165, 255) if self.is_blinking else (0, 255, 0)
-            info_text = f"EAR: {self.last_ear:.2f} | Gap: {self.last_eyelid_dist:.1f}px"
-        else:
-            eye_state = "NO FACE"
-            state_color = (0, 0, 255)
-            info_text = "EAR: -- | Gap: --"
-
-        cv2.putText(
-            frame,
-            info_text,
-            (22, 72),
-            cv2.FONT_HERSHEY_SIMPLEX,
-            0.55,
-            (230, 230, 230),
-            1,
-        )
-        cv2.putText(
-            frame,
-            f"State: {eye_state} (R=Reset)",
-            (22, 98),
-            cv2.FONT_HERSHEY_SIMPLEX,
-            0.52,
-            state_color,
-            1,
         )
         return frame
 
