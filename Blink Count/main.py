@@ -1,8 +1,9 @@
-"""Entry point standalone untuk menjalankan kamera dan deteksi mata."""
+"""Entry point standalone untuk deteksi mata dan penghitung kedipan (Tahap 2)."""
 
 import time
 
 import cv2
+from blink_counter import BlinkCounter
 from eye_detector import EyeDetector
 
 
@@ -22,6 +23,7 @@ def main() -> None:
         raise RuntimeError("Kamera tidak dapat dibuka. Pastikan webcam terhubung.")
 
     detector = EyeDetector()
+    counter = BlinkCounter(ear_threshold=0.21, min_closed_frames=1, cooldown_seconds=0.20)
     start_time = time.perf_counter()
     last_ts_ms = -1
 
@@ -45,27 +47,18 @@ def main() -> None:
             if eyes is not None:
                 left_eye, right_eye = eyes
                 EyeDetector.draw_eyes(frame, left_eye, right_eye)
-                status_text = "Mata Terdeteksi"
-                status_color = (0, 255, 0)
+                counter.update(left_eye, right_eye)
+                counter.draw_hud(frame, face_detected=True)
             else:
-                status_text = "Wajah / Mata Tidak Terdeteksi"
-                status_color = (0, 0, 255)
+                counter.draw_hud(frame, face_detected=False)
 
-            cv2.putText(
-                frame,
-                status_text,
-                (15, 30),
-                cv2.FONT_HERSHEY_SIMPLEX,
-                0.7,
-                status_color,
-                2,
-            )
+            cv2.imshow("WinkBeat - Tahap 2: Blink Counter", frame)
 
-            cv2.imshow("WinkBeat - Tahap 1: Deteksi Mata", frame)
-
-            # Tekan 'q' atau ESC untuk keluar
+            # Tekan 'r' untuk reset hitungan, 'q' atau ESC untuk keluar
             key = cv2.waitKey(1) & 0xFF
-            if key in (ord("q"), 27):
+            if key == ord("r"):
+                counter.reset()
+            elif key in (ord("q"), 27):
                 break
     finally:
         detector.close()
