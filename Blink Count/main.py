@@ -1,7 +1,11 @@
 """Entry point standalone untuk deteksi mata, blink counter, dan tampilan FPS."""
 
+import sys
 import time
 from collections import deque
+
+# Cegah Python membuat folder __pycache__ saat menjalankan skrip ini
+sys.dont_write_bytecode = True
 
 import cv2
 from blink_counter import BlinkCounter
