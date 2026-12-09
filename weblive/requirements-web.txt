@@ -1,0 +1,6 @@
+# Dependensi tambahan khusus WebLive Hub
+# (Requirements masing-masing folder tetap utuh di folder proyeknya)
+fastapi>=0.115.0
+uvicorn>=0.30.0
+websockets>=13.0
+

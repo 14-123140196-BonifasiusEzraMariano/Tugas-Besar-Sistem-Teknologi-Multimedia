@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WebLive WinkBeat — Tugas Besar Sistem Teknologi Multimedia</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-dot"></div>
+      <div>
+        <h1>WebLive WinkBeat</h1>
+        <p>Tugas Besar Sistem Teknologi Multimedia</p>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <label class="cam-select-wrap" for="camera-select">
+        <span>Kamera:</span>
+        <select id="camera-select">
+          <option value="0">Kamera 0 (Default)</option>
+          <option value="1">Kamera 1</option>
+          <option value="2">Kamera 2</option>
+        </select>
+      </label>
+      <div id="global-status" class="status-pill status-idle">Standby</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HALAMAN BERANDA -->
+    <section id="home-view" class="view active">
+      <div class="hero">
+        <span class="hero-eyebrow">Tugas Besar Sistem Teknologi Multimedia</span>
+        <h2>WinkBeat</h2>
+        <p>
+          WinkBeat merupakan aplikasi filter multimedia interaktif berbasis web yang mengintegrasikan
+          tiga modul pemrosesan computer vision dan sinyal audio secara paralel, yaitu penghitung kedipan mata,
+          klasifikasi ekspresi mood wajah, serta kacamata virtual beat-reactive. Seluruh pipeline dijalankan
+          secara real-time melalui antarmuka web (weblive) dengan memanfaatkan model facial landmark untuk penempatan
+          objek AR dan analisis impuls audio mikrofon untuk pergantian warna kacamata yang tersinkronisasi dalam fitur
+          perekaman video bersuara.
+          Anggota kelompok :
+        </p>
+        <ul>
+          <li>1. Bonifasius Ezra Mariano (123140196)</li>
+          <li>2. Muharyan Syaifullah (123140045)</li>
+          <li>3. Muhammad Dzaky (123140039)</li>
+        </ul>
+      </div>
+
+      <div class="feature-grid" id="feature-grid">
+        <!-- Diisi dinamis oleh app.js dari /api/features -->
+      </div>
+    </section>
+
+    <!-- HALAMAN LIVE STAGE -->
+    <section id="live-view" class="view">
+      <div class="stage-header">
+        <div class="stage-left">
+          <button id="btn-back-home" class="btn btn-secondary">← Kembali ke Beranda</button>
+          <div>
+            <h2 id="stage-title">Live Feature</h2>
+            <p id="stage-subtitle" class="muted"></p>
+          </div>
+        </div>
+
+        <div class="stage-tabs">
+          <button class="tab-btn" data-mode="winkbeat">WinkBeat (3-in-1)</button>
+          <button class="tab-btn" data-mode="blink">Blink Count</button>
+          <button class="tab-btn" data-mode="mood">Expression Emoticon</button>
+          <button class="tab-btn" data-mode="glasses">Virtual Glasses</button>
+        </div>
+
+        <div class="fps-badge">
+          <span>Engine FPS</span>
+          <strong id="telemetry-fps">0.0</strong>
+        </div>
+      </div>
+
+      <div id="error-banner" class="alert hidden"></div>
+
+      <div class="stage-layout">
+        <div class="video-panel">
+          <div id="glasses-guide-bar" class="guide-bar hidden">
+            <span id="glasses-guide-text">Klik 3 titik kalibrasi pada frame kamera</span>
+            <span id="glasses-clicks-pill" class="pill">0 / 3 Titik</span>
+          </div>
+
+          <div class="video-frame-wrap">
+            <img id="live-feed" alt="Live Multimedia Stream" />
+          </div>
+
+          <div class="shortcut-bar" id="shortcut-bar"></div>
+        </div>
+
+        <aside class="control-panel">
+          <div class="panel-card">
+            <h3>Kontrol Interaktif</h3>
+            <div id="dynamic-controls" class="controls-body"></div>
+          </div>
+
+          <div class="panel-card">
+            <h3>Telemetri Real-Time</h3>
+            <div id="dynamic-telemetry" class="telemetry-body"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="/static/app.js"></script>
+</body>
+
+</html>
