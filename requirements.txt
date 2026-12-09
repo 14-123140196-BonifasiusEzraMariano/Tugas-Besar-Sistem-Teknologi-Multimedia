@@ -1,1 +1,6 @@
--r weblive/requirements-web.txt
+fastapi
+uvicorn
+flask
+numpy
+opencv-python-headless
+mediapipe
