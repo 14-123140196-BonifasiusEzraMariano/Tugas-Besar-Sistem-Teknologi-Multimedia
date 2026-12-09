@@ -1,0 +1,12 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {glassesPose,GlassesTracker} from '../js/glasses.js';
+import {classifyMood} from '../js/mood.js';
+import {ClapCore} from '../js/clap-core.js';
+import {eyeRatio,BlinkCounter} from '../js/blink.js';
+import {VideoRecorder} from '../js/recorder.js';
+test('lens pose follows center, scale and head rotation',()=>{const p=[];p[33]={x:80,y:98};p[133]={x:120,y:102};p[362]={x:180,y:108};p[263]={x:220,y:112};const q=glassesPose(p);assert.equal(q.x,150);assert.equal(q.y,105);assert.ok(q.angle>.09&&q.angle<.11);assert.ok(q.width>200);assert.equal(glassesPose(null),null);const g=new GlassesTracker();g.update(p,10);assert.ok(g.pose);g.update(null,20);assert.equal(g.pose,null);});
+test('expression is neutral automatically, then changes from blendshape inputs',()=>{for(const [s,want] of [[{},'neutral'],[{mouthSmileLeft:.7,mouthSmileRight:.7},'happy'],[{mouthFrownLeft:.7,mouthFrownRight:.7},'sad'],[{browDownLeft:.8,browDownRight:.8},'angry']])assert.equal(classifyMood(s).label,want);});
+test('EAR and blink debounce',()=>{const p=[{x:0,y:0},{x:2,y:-1},{x:8,y:-1},{x:10,y:0},{x:8,y:1},{x:2,y:1}];assert.equal(eyeRatio(p,[0,1,2,3,4,5]),.2);const b=new BlinkCounter();b.observe(.3,0);b.observe(.1,100);b.observe(.3,200);assert.equal(b.count,1);b.observe(.1,300);b.observe(.3,320);assert.equal(b.count,1);});
+test('clap waits for decay, rejects duplicate events and rearms after silence',()=>{const c=new ClapCore(48000,70);const zero=new Float32Array(512);let seed=41;const pulse=Float32Array.from({length:512},(_,i)=>{seed=(seed*1664525+1013904223)>>>0;return i<160?(seed/4294967296*2-1)*.25:0;});let n=0;for(let i=0;i<45;i++)n+=Number(c.process(zero).clap);assert.equal(n,0);assert.equal(c.process(pulse).clap,false);for(let i=0;i<45;i++)n+=Number(c.process(zero).clap);assert.equal(n,1);c.process(pulse);for(let i=0;i<45;i++)n+=Number(c.process(zero).clap);assert.equal(n,2);});
+test('recorder requires a live microphone, releases only its own tracks',()=>{globalThis.window={MediaRecorder:class{}};const r=new VideoRecorder(()=>{},()=>{});assert.throws(()=>r.start({captureStream(){}},null),/mikrofon/);let stopped=0;r.tracks=[{stop(){stopped++}},{stop(){stopped++}}];r.release();assert.equal(stopped,2);assert.equal(r.active,false);delete globalThis.window;});

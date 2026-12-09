@@ -1,0 +1,5 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {FrameClock} from '../js/frame-clock.js';
+test('native video callback renders each new frame and cancels on stop',()=>{let next,id=0,cancelled;const v={readyState:2,requestVideoFrameCallback(cb){next=cb;return ++id;},cancelVideoFrameCallback(n){cancelled=n;}};let count=0;const clock=new FrameClock(v);clock.start(()=>count++);for(let i=0;i<30;i++)next(i*1000/30,{});assert.equal(count,30);const stale=next;clock.stop();assert.equal(cancelled,31);stale(1100,{});assert.equal(count,30);});
+test('RAF fallback averages 30 draws per second at 60 Hz without duplicate media time',()=>{let next,id=0;globalThis.requestAnimationFrame=cb=>{next=cb;return ++id;};globalThis.cancelAnimationFrame=()=>{};const v={readyState:2,currentTime:0};let count=0;const clock=new FrameClock(v);try{clock.start(()=>count++);for(let i=0;i<600;i++){v.currentTime=i/60;next(i*1000/60);}assert.equal(count,300);const before=count;next(11000);next(11100);assert.ok(count<=before+1);clock.stop();}finally{delete globalThis.requestAnimationFrame;delete globalThis.cancelAnimationFrame;}});

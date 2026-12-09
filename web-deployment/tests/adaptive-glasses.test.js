@@ -1,0 +1,10 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {glassesPose,GlassesTracker,drawAdaptiveGlasses} from '../js/glasses.js';
+/** Returns a synthetic face with adjustable width and independent eye widths. */
+function face(left=36,right=36,side=110){const p=[];p[33]={x:150-left/2,y:100};p[133]={x:150+left/2,y:100};p[362]={x:250-right/2,y:100};p[263]={x:250+right/2,y:100};p[234]={x:200-side,y:120};p[454]={x:200+side,y:120};return p;}
+test('wider face extends the frame without shifting eye centers',()=>{const a=glassesPose(face(36,36,100)),b=glassesPose(face(36,36,145));assert.equal(a.x,b.x);assert.equal(a.y,b.y);assert.equal(a.d,b.d);assert.ok(b.width>a.width);assert.ok(b.leftW>a.leftW);});
+test('asymmetric eyes get independently sized lenses and a positive bridge gap',()=>{const p=glassesPose(face(25,48,125));assert.ok(p.leftW<p.rightW);assert.ok(p.d-(p.leftW+p.rightW)/2>0);assert.ok(p.leftEnd>=p.d/2+p.leftW/2);});
+test('geometry stays finite and scales consistently',()=>{const f=face(),a=glassesPose(f),b=glassesPose(f.map(p=>({x:p.x*1.4,y:p.y*1.4})));for(const k of ['d','leftW','rightW','leftH','rightH','width'])assert.ok(Math.abs(b[k]/a[k]-1.4)<1e-8);assert.equal(glassesPose(face(0)),null);});
+test('adaptive lens draw uses two independent lens paths and a bridge',()=>{const p=glassesPose(face(25,48));const paths=[];let current;const ctx={beginPath(){current=[];},moveTo(...v){current.push(v);},bezierCurveTo(...v){current.push(v);},quadraticCurveTo(...v){current.push(v);},lineTo(...v){current.push(v);},closePath(){},fill(){},stroke(){paths.push(current);}};drawAdaptiveGlasses(ctx,p,'#202a35');assert.equal(paths.length,5);assert.ok(paths.flat(2).every(Number.isFinite));});
+test('style selection and face-loss reset preserve frame color',()=>{const g=new GlassesTracker();assert.equal(g.style,'adaptive');assert.equal(g.toggleStyle(),'original');g.nextColor();g.update(face(),10);g.update(null,100);assert.equal(g.pose,null);assert.equal(g.color,1);assert.equal(g.toggleStyle(),'adaptive');});
