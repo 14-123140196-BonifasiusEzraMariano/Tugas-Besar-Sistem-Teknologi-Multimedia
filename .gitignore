@@ -1,4 +1,23 @@
+# Python cache
 __pycache__/
 *.py[cod]
 *$py.class
 .pytest_cache/
+
+# Virtual environments
+.venv/
+.venv-*/
+venv/
+env/
+
+# IDE
+.vscode/
+
+# Deployment
+.vercel/
+node_modules/
+
+# Environment variables
+.env
+.env.*
+!.env.example
