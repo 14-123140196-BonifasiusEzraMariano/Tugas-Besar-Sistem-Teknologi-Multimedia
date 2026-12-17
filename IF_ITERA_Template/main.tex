@@ -105,7 +105,7 @@
 	\IfFileExists{Figure/ifitera-header.png}{%
 		\includegraphics[scale = 0.15]{ifitera-header.png}
 	}{%
-		\fbox{\parbox[c][1.5cm][c]{0.95\textwidth}{\centering \textbf{PROGRAM STUDI TEKNIK INFORMATIKA -- INSTITUT TEKNOLOGI SUMATERA (ITERA)}\\ \small\textit{(Masukkan gambar logo header ke folder \texttt{Figure/ifitera-header.png})}}}
+		\textbf{\large PROGRAM STUDI TEKNIK INFORMATIKA -- INSTITUT TEKNOLOGI SUMATERA (ITERA)}\\[0.15cm]
 	}
 	\vspace{0.1cm}
 \end{center}
@@ -146,13 +146,6 @@ Agar ketiga fitur bisa dijalankan baik secara terpisah maupun lewat satu tampila
     \item \textbf{Pemanggil Modul Terpisah (\texttt{weblive/runners/\_loader.py})}: memuat kode dari folder \texttt{Blink Count/}, \texttt{expresion emoticon/}, dan \texttt{Virtual Glasses/} secara terpisah agar nama berkas yang sama (seperti \texttt{main.py}) tidak saling bentrok.
 \end{itemize}
 
-\begin{figure}[h]
-    \centering
-    \uploadimage[0.9\textwidth]{arsitektur_sistem.png}{Diagram alur kerja sistem: Kamera \& Mikrofon masuk ke Runner fitur lalu dikirim ke Browser}
-    \caption{Rancangan alur kerja sistem WebLive dan mode gabungan WinkBeat.}
-    \label{fig:arsitektur}
-\end{figure}
-
 \subsection{Alur Pengolahan Gambar dan Suara}
 Saat mode gabungan \textbf{WinkBeat} aktif, setiap gambar kamera diproses berurutan sebagai berikut:
 \begin{enumerate}
@@ -163,15 +156,6 @@ Saat mode gabungan \textbf{WinkBeat} aktif, setiap gambar kamera diproses beruru
     \item Di jalur suara terpisah, \textbf{ClapDetector} terus memantau mikrofon dan mengirim tanda apabila ada suara tepukan tangan untuk mengganti warna kacamata.
     \item Hasil gambar akhir dikompres ke format JPEG dan langsung ditampilkan di halaman web.
 \end{enumerate}
-
-\begin{figure}[h]
-    \centering
-    \uploadimage[0.9\textwidth]{antarmuka_weblive.png}{Tampilan halaman awal pemilihan fitur dan halaman kamera langsung di WebLive}
-    \caption{Tampilan antarmuka web pada WebLive Hub (\texttt{weblive/static/index.html}).}
-    \label{fig:weblive-ui}
-\end{figure}
-
-\FloatBarrier
 
 \section{Implementasi Tiap Efek}
 
@@ -184,13 +168,6 @@ Untuk mengetahui apakah mata terbuka atau tertutup, sistem menghitung perbanding
 \end{equation}
 Di sini, $p_1$ dan $p_4$ adalah sudut luar serta sudut dalam mata, sedangkan $p_2, p_6$ dan $p_3, p_5$ adalah pasangan titik kelopak atas dan bawah. Ketika rata-rata nilai EAR kedua mata turun di bawah batas \texttt{0.21} lalu kembali terbuka dengan jeda minimal \texttt{0.20} detik, hitungan kedipan bertambah satu.
 
-\begin{figure}[h]
-    \centering
-    \uploadimage[0.78\textwidth]{efek_blink.png}{Tangkapan layar fitur Blink Count menampilkan garis titik mata, nilai EAR, dan jumlah kedipan}
-    \caption{Hasil tampilan fitur Blink Count dengan titik mata dan penghitung kedipan.}
-    \label{fig:efek-blink}
-\end{figure}
-
 \subsection{Efek 2: Expression Emoticon (Tanpa Deep Learning)}
 Modul \texttt{expresion emoticon/} mengenali empat ekspresi wajah (\textit{senang}, \textit{sedih}, \textit{marah}, dan \textit{netral}) sepenuhnya memakai teknik pengolahan citra klasik tanpa model kecerdasan buatan. Prosesnya dibagi menjadi lima tahap sederhana:
 
@@ -202,25 +179,6 @@ Modul \texttt{expresion emoticon/} mengenali empat ekspresi wajah (\textit{senan
     \item \textbf{Penempelan Emotikon (\texttt{src/emoticon\_renderer.py})}: empat aset emotikon berlatar transparan (PNG RGBA) ditempelkan ke frame kamera sesuai tingkat transparansinya dengan tiga pilihan tampilan: mengambang di samping wajah (\textit{floating}), menutupi wajah (\textit{mask}), atau di pojok layar (\textit{corner}).
 \end{enumerate}
 
-\begin{figure}[h]
-	\centering
-	\begin{subfigure}[b]{0.47\textwidth}
-		\centering
-		\uploadimage[\textwidth]{efek_mood_live.png}{Tampilan deteksi mood beserta ikon emotikon dan garis progres perubahan mood}
-		\caption{Hasil Deteksi Mood \& Emotikon}
-		\label{fig:mood-live}
-	\end{subfigure}
-	\hfill
-	\begin{subfigure}[b]{0.47\textwidth}
-		\centering
-		\uploadimage[\textwidth]{efek_mood_pipeline.png}{Panel Pipeline Inspector: masker kulit, kotak wajah, tepi Sobel, dan peta mulut}
-		\caption{Panel Pemeriksaan Tahapan Citra}
-		\label{fig:mood-pipeline}
-	\end{subfigure}
-	\caption{Implementasi Expression Emoticon dan tampilan langkah pemrosesan gambar.}
-    \label{fig:efek-mood}
-\end{figure}
-
 \subsection{Efek 3: Virtual Glasses (Kacamata Virtual dan Deteksi Tepukan)}
 Modul \texttt{Virtual Glasses/kacamata\_6.py} juga berjalan tanpa model \textit{machine learning}. Gambar kacamata (\texttt{glasses\_PNG54351.png}) dipotong menjadi empat bagian terpisah (bingkai kiri, bingkai kanan, gagang kiri, dan gagang kanan) serta disediakan dalam empat pilihan warna: \textit{Asli}, \textit{Biru}, \textit{Merah}, dan \textit{Ungu}.
 
@@ -228,24 +186,8 @@ Pada mode terpisah (\textit{standalone}), pengguna mengklik $3$ titik pada wajah
 
 Untuk mengganti warna kacamata lewat suara, \texttt{ClapDetector} merekam suara mikrofon tiap $10$ milidetik. Suara keras yang muncul mendadak dicek apakah puncaknya terjadi di awal, cepat mereda, berdurasi singkat, dan memiliki sebaran frekuensi lebar (bukan suara ucapan manusia yang bernada) sebelum dihitung sebagai tepukan tangan yang sah.
 
-\begin{figure}[h]
-    \centering
-    \uploadimage[0.78\textwidth]{efek_glasses.png}{Tangkapan layar fitur Virtual Glasses menampilkan kacamata, status pelacakan, dan pengukur suara}
-    \caption{Implementasi Virtual Glasses dengan pelacakan titik wajah dan deteksi tepukan.}
-    \label{fig:efek-glasses}
-\end{figure}
-
 \subsection{Integrasi Efek Gabungan: WinkBeat (3-in-1)}
 Pada mode gabungan \textbf{WinkBeat} (\texttt{weblive/runners/winkbeat\_runner.py}), ketiga efek berjalan bersamaan dalam satu aliran kamera. Bagian depan bingkai kacamata diambil dan ditempel langsung memakai titik tengah kedua mata serta kemiringan garis mata dari MediaPipe, sehingga pengguna tidak perlu lagi mengklik 3 titik kalibrasi. Sementara itu, ganti warna lewat tepukan tangan, penghitung kedipan, dan emotikon ekspresi tetap aktif bersamaan.
-
-\begin{figure}[h]
-    \centering
-    \uploadimage[0.78\textwidth]{efek_winkbeat.png}{Tangkapan layar mode WinkBeat (3-in-1) menjalankan kacamata otomatis, emotikon, dan blink counter}
-    \caption{Tampilan mode gabungan WinkBeat (3-in-1) dalam satu kamera.}
-    \label{fig:efek-winkbeat}
-\end{figure}
-
-\FloatBarrier
 
 \section{Deploy dan Cara Menjalankan}
 
@@ -270,8 +212,8 @@ Namun, karena pembacaan kamera (\texttt{SharedWebcam}) dan mikrofon (\texttt{sou
 
 \begin{figure}[h]
     \centering
-    \uploadimage[0.82\textwidth]{deploy_weblive.png}{Tangkapan layar terminal server Uvicorn/FastAPI saat aktif atau tampilan halaman WebLive}
-    \caption{Bukti eksekusi dan deployment antarmuka WebLive Hub.}
+    \uploadimage[0.86\textwidth]{antarmuka web deoploy.png}{Tangkapan layar antarmuka WebLive yang sudah di-deploy}
+    \caption{Tampilan antarmuka web WinkBeat (WebLive Hub) yang sudah di-deploy.}
     \label{fig:deploy}
 \end{figure}
 
@@ -301,13 +243,6 @@ Seluruh skenario uji pada \texttt{expresion emoticon/tests/test\_pipeline.py} te
 
 Seluruh mode membutuhkan waktu di bawah $20\text{ ms}$ per frame, jauh lebih cepat daripada batas $33{,}3\text{ ms}$ yang dibutuhkan untuk video $30\text{ FPS}$. Pada pemakaian webcam nyata di browser, angka FPS yang tampil biasanya berada di kisaran $30\text{ FPS}$ karena mengikuti kecepatan asli perangkat keras kamera dan waktu pengiriman gambar JPEG ke browser.
 
-\begin{figure}[h]
-    \centering
-    \uploadimage[0.82\textwidth]{evaluasi_fps.png}{Tangkapan layar indikator Engine FPS dan data langsung saat fitur dijalankan}
-    \caption{Pemantauan kecepatan FPS dan latensi pada antarmuka WebLive Hub.}
-    \label{fig:eval-fps}
-\end{figure}
-
 \subsection{Evaluasi Ketahanan (Cahaya, Jarak, dan Lebih dari Satu Orang)}
 Hasil pengujian ketahanan terhadap kondisi pencahayaan, jarak ke kamera, dan jumlah orang di depan kamera dirangkum pada Tabel \ref{tab:robustness}.
 
@@ -331,31 +266,6 @@ Saat diuji dengan $2$ wajah berdampingan, detektor mood menemukan keduanya tetap
 \end{tabular}%
 }
 \end{table}
-
-\begin{figure}[h]
-	\centering
-	\begin{subfigure}[b]{0.31\textwidth}
-		\centering
-		\uploadimage[\textwidth]{uji_cahaya.png}{Uji kondisi cahaya redup, terang, dan silau}
-		\caption{Variasi Cahaya}
-	\end{subfigure}
-	\hfill
-	\begin{subfigure}[b]{0.31\textwidth}
-		\centering
-		\uploadimage[\textwidth]{uji_jarak.png}{Uji jarak dekat, sedang, dan jauh}
-		\caption{Variasi Jarak}
-	\end{subfigure}
-	\hfill
-	\begin{subfigure}[b]{0.31\textwidth}
-		\centering
-		\uploadimage[\textwidth]{uji_multi_orang.png}{Uji kondisi lebih dari satu orang di kamera}
-		\caption{Lebih dari 1 Orang}
-	\end{subfigure}
-	\caption{Dokumentasi uji ketahanan terhadap cahaya, jarak, dan banyak orang.}
-    \label{fig:eval-robust}
-\end{figure}
-
-\FloatBarrier
 
 \section{Pembagian Kerja}
 
